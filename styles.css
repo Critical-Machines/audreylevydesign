@@ -1,0 +1,112 @@
+/* Audrey Levy portfolio. Values come from the Figma home frame (1920px wide):
+   everything is authored in design pixels and scaled by --u so the layout
+   matches the frame at 1920 and shrinks proportionally below that. */
+
+/* Fonts used in Figma: Lapture Display (serif) and Calibre (sans). Both are commercial.
+   Drop licensed web fonts into /fonts with these names; until then the fallbacks load. */
+@font-face { font-family: "Lapture Display"; font-weight: 400; font-style: normal; font-display: swap; src: local("Lapture Display"), url("fonts/LaptureDisplay-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Lapture Display"; font-weight: 400; font-style: italic; font-display: swap; src: local("Lapture Display Italic"), url("fonts/LaptureDisplay-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Lapture Display"; font-weight: 600; font-style: italic; font-display: swap; src: local("Lapture Display Semibold Italic"), url("fonts/LaptureDisplay-SemiboldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Lapture Display"; font-weight: 700; font-style: normal; font-display: swap; src: local("Lapture Display Bold"), url("fonts/LaptureDisplay-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Calibre"; font-weight: 400; font-style: normal; font-display: swap; src: local("Calibre"), url("fonts/Calibre-Regular.woff2") format("woff2"); }
+
+:root {
+  --u: clamp(.5px, calc(100vw / 1920), 1px);          /* 1 design px */
+  --bg: #000;
+  --white: #fff;
+  --sub: #e6e6e6;                                      /* italic subtitles */
+  --text: #ccc;                                        /* blurbs, years, links, bio */
+  --rule: rgba(255, 255, 255, .4);                     /* 0.5px dividers */
+  --serif: "Lapture Display", "Newsreader", Georgia, serif;
+  --sans: "Calibre", "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --t-body: max(11px, calc(15 * var(--u)));            /* Calibre 15 / 16 */
+  --t-title: max(14px, calc(20 * var(--u)));           /* Lapture 20 / 100% */
+  --lh-body: 1.0667;
+  --side: calc(650 * var(--u));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--white); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 var(--t-body)/var(--lh-body) var(--sans); color: var(--text); display: grid; grid-template-columns: var(--side) 1fr; min-height: 100vh; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 1px solid var(--white); outline-offset: 3px; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: inherit; }
+
+/* ---------- Sidebar (650 wide) ---------- */
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; scrollbar-width: none; padding-top: calc(49 * var(--u)); }
+.side::-webkit-scrollbar { display: none; }
+.masthead { padding-left: calc(102 * var(--u)); display: grid; grid-template-columns: calc(142 * var(--u)) calc(294 * var(--u)); column-gap: calc(61 * var(--u)); }
+.wordmark { grid-column: 1 / -1; font: 400 var(--t-title)/1 var(--serif); letter-spacing: .06em; color: var(--white); margin-bottom: calc(29 * var(--u)); }
+.portrait { width: calc(142 * var(--u)); aspect-ratio: 142 / 138; object-fit: cover; }
+.bio a { font-family: var(--serif); font-style: italic; font-weight: 600; }
+.links { grid-column: 1; margin: calc(9 * var(--u)) 0 0; padding: 0; list-style: none; font: italic 600 var(--t-body)/1.333 var(--serif); }
+.links a:hover { text-decoration: underline; }
+
+.projects { margin: calc(127 * var(--u)) 0 0; padding: 0; list-style: none; }
+.project { position: relative; border-top: .5px solid var(--rule); }
+.project > a { display: grid; grid-template-columns: calc(142 * var(--u)) 1fr; column-gap: calc(61 * var(--u)); padding: calc(9 * var(--u)) calc(51 * var(--u)) calc(49 * var(--u)) calc(102 * var(--u)); }
+.project img { width: calc(142 * var(--u)); aspect-ratio: 142 / 187; object-fit: cover; transition: opacity .2s, filter .2s; }
+.project h2 { font: 700 var(--t-title)/1 var(--serif); color: var(--white); }
+.project .sub { font: italic 400 var(--t-title)/1 var(--serif); color: var(--sub); }
+.project .blurb { margin-top: calc(54 * var(--u)); max-width: calc(294 * var(--u)); }
+.project time { position: absolute; top: calc(9 * var(--u)); right: calc(51 * var(--u)); }
+/* On a project page, dim every project except the current one */
+.projects:has([aria-current]) .project:not(:has([aria-current])) img { filter: grayscale(1); opacity: .5; }
+
+/* ---------- Main column (inner width = 1006 design px) ---------- */
+.main { padding: calc(98 * var(--u)) calc(152 * var(--u)) calc(120 * var(--u)) calc(112 * var(--u)); min-width: 0; }
+.main:focus { outline: none; }
+.preview img { width: 100%; aspect-ratio: 1006 / 677; object-fit: cover; }
+.preview { position: sticky; top: calc(98 * var(--u)); }
+
+/* Project pages are generated from the Figma frames: rows of columns, spaced in design px */
+.row { display: flex; margin-top: calc(var(--gap, 0) * var(--u)); }
+.col { flex: none; margin-left: var(--ml, 0); width: var(--w, 100%); }
+.b { margin-top: calc(var(--gap, 0) * var(--u)); }
+.b img { display: block; width: 100%; height: auto; background: #0d0d0d; }
+.b p { white-space: pre-line; }
+.b p.r { text-align: right; }
+.lede { font: 400 max(17px, calc(24 * var(--u)))/1.1667 var(--serif); color: var(--white); }
+.g { color: #999; }
+.bi { font-family: var(--serif); font-weight: 700; font-style: italic; }
+.si { font-family: var(--serif); font-weight: 600; font-style: italic; }
+
+/* ---------- About ---------- */
+body[data-view="about"] .bio { display: none; }
+.statement { font: 400 max(17px, calc(31 * var(--u)))/1.226 var(--serif); color: var(--white); max-width: calc(976 * var(--u)); }
+.statement { white-space: pre-line; }
+.statement .soft { opacity: .8; }
+.cv { margin: calc(188 * var(--u)) calc(-152 * var(--u)) 0 calc(203 * var(--u)); }
+.cv section { border-top: .5px solid var(--rule); padding: calc(9 * var(--u)) 0 calc(34 * var(--u)); }
+.cv h2 { font: 400 var(--t-title)/1 var(--serif); letter-spacing: .1em; text-transform: uppercase; color: var(--white); margin-bottom: calc(40 * var(--u)); }
+.cvrow { display: grid; grid-template-columns: calc(91 * var(--u)) calc(498 * var(--u)); column-gap: calc(61 * var(--u)); margin: 0 0 calc(40 * var(--u)) calc(102 * var(--u)); }
+.yr { text-align: right; padding-top: calc(6 * var(--u)); white-space: pre-line; }
+.cvb { white-space: pre-line; }
+.ct { font: 700 var(--t-title)/1 var(--serif); color: var(--white); }
+.cr { font: italic 400 var(--t-body)/1 var(--serif); color: #999; }
+.cd { color: var(--text); }
+
+/* ---------- Mobile / narrow ---------- */
+@media (max-width: 900px) {
+  :root { --u: .8px; --side: 100%; }
+  body { display: block; }
+  .side { position: static; height: auto; padding-top: 28px; }
+  .masthead { padding: 0 24px; grid-template-columns: 110px 1fr; column-gap: 24px; }
+  .portrait { width: 110px; }
+  .projects { margin-top: 40px; }
+  .project > a { padding: 12px 24px 28px; grid-template-columns: 110px 1fr; column-gap: 24px; }
+  .project img { width: 110px; }
+  .project time { right: 24px; top: 12px; }
+  .project .blurb { margin-top: 20px; }
+  .main { padding: 32px 24px 64px; }
+  .preview { display: none; }
+  .row { display: block; margin-top: 40px; }
+  .col { margin: 0 0 24px; width: 100%; }
+  .b { margin-top: 16px; }
+  .cv { margin: 56px 0 0; }
+  .cvrow { grid-template-columns: 1fr; margin-left: 0; row-gap: 6px; }
+  .yr { text-align: left; padding: 0; }
+  .statement { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
