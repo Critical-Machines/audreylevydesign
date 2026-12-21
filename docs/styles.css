@@ -42,6 +42,8 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .bio a { display: block; }
 .bio .more { font-family: var(--serif); font-style: italic; font-weight: 600; }
 .links { grid-column: 1; margin: calc(9 * var(--u)) 0 0; padding: 0; list-style: none; font: italic 600 var(--t-body)/1.333 var(--serif); }
+.portrait-link:focus-visible { outline: none; }
+.portrait-link:focus-visible .portrait { opacity: .8; }
 .links a:hover { text-decoration: underline; }
 
 .projects { margin: calc(112 * var(--u)) 0 0; padding: 0; list-style: none; }
@@ -121,7 +123,10 @@ body[data-view="about"] .bio { display: none; }
   .cv { margin: 56px 0 0; }
   .cvrow { grid-template-columns: 1fr; margin-left: 0; row-gap: 6px; }
   .yr { text-align: left; padding: 0; }
-  .statement { max-width: none; }
+  .statement { max-width: none; font-size: 16.5px; line-height: 1.35; }
+  .xkw .col:first-child { margin-bottom: 0; }
+  .xkw .spacer { display: none; }
+  .xkw .spacer + .b { margin-top: 0; }
 
   /* small phones: tighter side margins and thumbnails so the text keeps its full measure */
   @media (max-width: 480px) {
@@ -133,7 +138,7 @@ body[data-view="about"] .bio { display: none; }
   }
 
   /* triangle fixed in the bottom-left corner; appears once you've scrolled a little */
-  .to-top { display: flex; position: fixed; left: 0; bottom: env(safe-area-inset-bottom, 0px); z-index: 20; width: 44px; height: 44px; padding: 0 0 10px 10px; align-items: flex-end; justify-content: flex-start;
+  .to-top { display: flex; position: fixed; left: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); z-index: 20; width: 44px; height: 44px; padding: 0 0 10px 10px; align-items: flex-end; justify-content: flex-start;
     background: none; border: 0; color: var(--white); cursor: pointer;
     -webkit-tap-highlight-color: transparent; opacity: 0; pointer-events: none; transition: opacity .25s; }
   .to-top.on { opacity: 1; pointer-events: auto; }
@@ -144,5 +149,11 @@ body[data-view="about"] .bio { display: none; }
 @media (max-width: 600px), (min-width: 901px) and (max-width: 1199px) {
   .project .blurb { display: none; }
 }
+/* About: give headings the full width so they stay on one line */
+@media (min-width: 901px) { .cvrow { grid-template-columns: calc(120 * var(--u)) minmax(0, 1fr); padding-right: calc(36 * var(--u)); } }
+@media (min-width: 901px) and (max-width: 1199px) { .cv { margin-left: 0; } .cvrow { margin-left: 0; } }
+/* Credit columns that must not wrap */
+.nw p { white-space: pre; }
+@media (min-width: 901px) { .nw .col { width: auto; min-width: var(--w); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
