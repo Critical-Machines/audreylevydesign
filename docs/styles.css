@@ -34,10 +34,11 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 /* ---------- Sidebar (650 wide) ---------- */
 .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; scrollbar-width: none; padding-top: calc(72 * var(--u)); }
 .side::-webkit-scrollbar { display: none; }
-.masthead { padding-left: calc(102 * var(--u)); display: grid; grid-template-columns: calc(142 * var(--u)) calc(294 * var(--u)); column-gap: calc(61 * var(--u)); }
+.masthead { padding-left: calc(102 * var(--u)); display: grid; grid-template-columns: calc(142 * var(--u)) calc(330 * var(--u)); column-gap: calc(61 * var(--u)); }
 .wordmark { grid-column: 1 / -1; font: 400 var(--t-title)/1 var(--serif); letter-spacing: .06em; color: var(--white); margin-bottom: calc(29 * var(--u)); }
 .portrait-link { display: block; }
 .portrait { width: calc(142 * var(--u)); aspect-ratio: 142 / 138; object-fit: cover; }
+.bio { text-align: justify; text-justify: inter-word; word-spacing: -.06em; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
 .bio a { display: block; }
 .bio .more { font-family: var(--serif); font-style: italic; font-weight: 600; }
 .links { grid-column: 1; margin: calc(9 * var(--u)) 0 0; padding: 0; list-style: none; font: italic 600 var(--t-body)/1.333 var(--serif); }
@@ -45,11 +46,11 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 
 .projects { margin: calc(112 * var(--u)) 0 0; padding: 0; list-style: none; }
 .project { position: relative; border-top: .5px solid var(--rule); }
-.project > a { display: grid; grid-template-columns: calc(142 * var(--u)) 1fr; column-gap: calc(61 * var(--u)); padding: calc(28 * var(--u)) calc(51 * var(--u)) calc(56 * var(--u)) calc(102 * var(--u)); }
+.project > a { display: grid; grid-template-columns: calc(142 * var(--u)) 1fr; column-gap: calc(61 * var(--u)); padding: calc(28 * var(--u)) calc(15 * var(--u)) calc(56 * var(--u)) calc(102 * var(--u)); }
 .project img { width: calc(142 * var(--u)); aspect-ratio: 142 / 187; object-fit: cover; transition: opacity .2s, filter .2s; }
 .project h2 { font: 700 var(--t-title)/1 var(--serif); color: var(--white); letter-spacing: .01em; }
 .project .sub { font: italic 400 var(--t-title)/1 var(--serif); color: var(--sub); margin-top: calc(7 * var(--u)); letter-spacing: 0; }
-.project .blurb { margin-top: calc(44 * var(--u)); max-width: calc(294 * var(--u)); }
+.project .blurb { margin-top: calc(44 * var(--u)); max-width: calc(330 * var(--u)); text-align: justify; text-justify: inter-word; word-spacing: -.06em; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
 /* Year sits flush with the top of the title beside it (same top edge as the link's padding) */
 .project time { position: absolute; top: calc(28 * var(--u)); right: calc(36 * var(--u)); line-height: 1; }
 /* On a project page, dim every project except the current one */
@@ -72,7 +73,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .b p.r { text-align: right; }
 /* Body copy stays justified, with word spacing pulled in slightly and hyphenation on
    so narrow columns don't open up wide gaps. */
-.b p { text-align: justify; text-justify: inter-word; word-spacing: -.06em; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 5 2 3; overflow-wrap: break-word; text-wrap: pretty; }
+.b p { text-align: justify; text-justify: inter-word; word-spacing: -.06em; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; text-wrap: pretty; }
 .b p.j, .b p.lede { hyphens: auto; -webkit-hyphens: auto; }
 .b p.r { text-align: right; }
 .ref p { text-align: left; hyphens: manual; -webkit-hyphens: manual; word-spacing: 0; }
@@ -86,7 +87,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 /* ---------- About ---------- */
 body[data-view="about"] .bio { display: none; }
 .statement { font: 400 max(17px, calc(31 * var(--u)))/1.226 var(--serif); color: var(--white); max-width: calc(976 * var(--u)); }
-.statement { white-space: pre-line; }
+.statement { white-space: pre-line; text-align: justify; text-justify: inter-word; word-spacing: -.04em; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
 .statement .soft { opacity: .8; }
 .cv { margin: calc(188 * var(--u)) calc(-152 * var(--u)) 0 calc(203 * var(--u)); }
 .cv section { border-top: .5px solid var(--rule); padding: calc(9 * var(--u)) 0 calc(34 * var(--u)); }
@@ -99,18 +100,20 @@ body[data-view="about"] .bio { display: none; }
 .cr { font: italic 400 var(--t-body)/1 var(--serif); color: #999; }
 
 /* ---------- Mobile / narrow ---------- */
+.to-top { display: none; }   /* mobile only, switched on below */
 @media (max-width: 900px) {
   :root { --u: .8px; --side: 100%; }
   body { display: block; }
   .side { position: static; height: auto; padding-top: 28px; }
   .masthead { padding: 0 24px; grid-template-columns: 110px 1fr; column-gap: 24px; }
   .portrait { width: 110px; }
+  .bio { max-width: calc(330 * var(--u)); }   /* same line length as the desktop bio */
   .projects { margin-top: 40px; }
-  .project > a { padding: 12px 24px 28px; grid-template-columns: 110px 1fr; column-gap: 24px; }
-  .project img { width: 110px; }
+  .project > a { padding: 12px 24px 14px; grid-template-columns: 72px 1fr; column-gap: 24px; align-items: start; }
+  .project img { width: 72px; }   /* same proportions as desktop, just smaller */
   .project time { right: 24px; top: 12px; }
-  .project .blurb { margin-top: 20px; }
-  .main { padding: 32px 24px 64px; }
+  .project .blurb { margin-top: 8px; max-width: calc(330 * var(--u)); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }   /* cut to 3 lines */
+  .main { padding: 32px 24px 64px calc(24px + .25in); }   /* extra quarter inch on the left for the Top button */
   .preview { display: none; }
   .row { display: block; margin-top: 40px; }
   .col { margin: 0 0 24px; width: 100%; }
@@ -119,6 +122,22 @@ body[data-view="about"] .bio { display: none; }
   .cvrow { grid-template-columns: 1fr; margin-left: 0; row-gap: 6px; }
   .yr { text-align: left; padding: 0; }
   .statement { max-width: none; }
+
+  /* small phones: tighter side margins and thumbnails so the text keeps its full measure */
+  @media (max-width: 480px) {
+    .masthead { padding: 0 16px; grid-template-columns: 88px 1fr; column-gap: 16px; }
+    .portrait { width: 88px; }
+    .project > a { padding: 12px 16px 14px; grid-template-columns: 64px 1fr; column-gap: 16px; }
+    .project img { width: 64px; }
+    .project time { right: 16px; }
+  }
+
+  /* "top" + triangle, fixed bottom-left; appears once you've scrolled a little */
+  .to-top { display: flex; position: fixed; left: 4px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 20; width: 44px; padding: 10px 0; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    background: none; border: 0; color: var(--white); font: italic 600 var(--t-body)/1 var(--serif); letter-spacing: .02em; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .to-top.on { opacity: 1; pointer-events: auto; }
+  .to-top svg { width: 14px; height: 12px; fill: currentColor; display: block; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
